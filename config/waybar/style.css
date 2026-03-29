@@ -1,0 +1,56 @@
+@import "/home/mat/.cache/wal/colors-waybar.css";
+
+* {
+    /* Größere Schrift für bessere Lesbarkeit */
+    font-family: "Iosevka Nerd Font", FontAwesome, Roboto, sans-serif;
+    font-size: 16px;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    /* WICHTIG: Macht den langen Balken unsichtbar */
+    background-color: transparent;
+    color: @foreground;
+}
+
+/* Gemeinsames Styling für alle "Inseln" */
+#workspaces,
+#clock,
+#window {
+    background-color: @background;
+    border: 2px solid @color8;
+    border-radius: 15px; /* Runden der Ecken */
+    margin: 5px 10px; /* Drückt die Elemente weiter in die Mitte */
+    padding: 2px 12px;
+}
+
+/* --- Linke Seite: Workspaces --- */
+#workspaces {
+    padding: 0 5px;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    color: @color7;
+}
+
+#workspaces button.active {
+    color: @color2; /* Pywal Akzentfarbe für aktiven Punkt */
+}
+
+#workspaces button.focused {
+    color: @color2;
+}
+
+/* --- Mitte/Rechts: Uhr --- */
+#clock {
+    color: @foreground;
+    font-weight: bold;
+}
+
+/* --- Rechte Seite: Window --- */
+#window {
+    color: @foreground;
+    font-weight: 500;
+}

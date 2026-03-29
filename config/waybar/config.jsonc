@@ -1,0 +1,43 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 34,
+  "margin-top": 5,
+  "margin-left": 10,
+  "margin-right": 10,
+  "spacing": 10,
+
+  "modules-left": ["clock"],
+  "modules-center": ["hyprland/workspaces"],
+  "modules-right": ["hyprland/window"],
+
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "on-click": "activate",
+    "format-icons": {
+      "active": "",
+      "default": "",
+      "empty": "",
+    },
+    "persistent-workspaces": {
+      "*": [1, 2, 3, 4, 5],
+    },
+  },
+
+  "clock": {
+    "format": " {:%H:%M}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{:%c}</small></tt>",
+  },
+
+  "hyprland/window": {
+    "format": "  {title}",
+    "separate-outputs": true,
+    "rewrite": {
+      "(.*) — Mozilla Firefox": "󰈹  Firefox",
+      "(.*) - Visual Studio Code": "󰨞  VS Code",
+      "(.*)alacritty": "  Terminal",
+      "/home/mat/(.*)": "  ~/$1", // Versucht Pfade im Home-Verzeichnis zu kürzen
+    },
+    "max-length": 50,
+  },
+}

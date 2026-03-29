@@ -1,0 +1,106 @@
+/* Ändere dies von colors-rofi.rasi zu: */
+@import "/home/mat/.cache/wal/colors-rofi-dark.rasi"
+
+
+configuration {
+    modes: "window,run,ssh,drun";
+    show-icons: true;
+    terminal: "alacritty"; /* Oder dein bevorzugtes Terminal */
+    drun-display-format: "{icon} {name}";
+    location: 0;
+    disable-history: false;
+    hide-scrollbar: true;
+    display-drun: "   Apps ";
+    display-run: "   Run ";
+    display-window: " 﩯  Window ";
+    sidebar-mode: true;
+}
+
+
+/* 2. Variablen-Mapping */
+* {
+    font: "Iosevka Nerd Font 12";
+
+    /* Wir nutzen die Namen, die Pywal in deiner Datei definiert hat */
+    bg0:     @normal-background;    /* Das ist meist dein dunkles Hintergrund-Blau/Schwarz */
+    bg1:     @alternate-normal-background;
+    bg2:     @selected-normal-background;  /* Die Farbe für markierte Elemente */
+    bg3:     @active-background;           /* Als Border-Farbe zweckentfremdet */
+    fg0:     @normal-foreground;           /* Deine helle Textfarbe */
+
+    blue:    @active-background;
+    cyan:    @selected-normal-background;
+    urgent:  @urgent-background;
+    accent:  @selected-active-background;
+
+    background-color:   transparent;
+    text-color:         @fg0;
+    margin:     0px;
+    padding:    0px;
+    spacing:    0px;
+}
+window {
+    location:       center;
+    width:          480;
+    y-offset:       -20;
+    border-radius:  24px;
+    border:         2px;
+    border-color:   @bg3;
+    background-color: @bg0;
+}
+
+mainbox {
+    padding:    12px;
+}
+
+inputbar {
+    background-color:   @bg1;
+    border-color:       @bg3;
+    border-radius:      16px;
+    border:             2px;
+    padding:    8px 16px;
+    spacing:    8px;
+    children:   [ prompt, entry ];
+}
+
+prompt {
+    text-color: @blue;
+}
+
+entry {
+    placeholder:        "Search";
+    placeholder-color:  @cyan;
+}
+
+listview {
+    background-color:   transparent;
+    margin:     12px 0 0;
+    columns:    1;
+    lines:      6; /* Erhöht für bessere Übersicht */
+    fixed-height: false;
+}
+
+element {
+    padding:        8px 16px;
+    spacing:        8px;
+    border-radius:  16px;
+}
+
+element normal active {
+    text-color: @accent;
+}
+
+element selected normal, element selected active {
+    background-color:   @bg2;
+    text-color:         @bg0; /* Text auf Auswahl oft besser dunkel */
+}
+
+element-icon {
+    size:           1.2em;
+    vertical-align: 0.5;
+}
+
+element-text {
+    text-color: inherit;
+    vertical-align: 0.5;
+}
